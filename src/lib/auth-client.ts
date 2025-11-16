@@ -1,7 +1,14 @@
 import { createAuthClient } from "better-auth/react"
+import { genericOAuthClient } from "better-auth/client/plugins"
 export const authClient = createAuthClient({
-    /** The base URL of the server (optional if you're using the same domain) */
-    baseURL: process.env.NEXT_PUBLIC_URL!
+    // baseURL: "http://*.localhost:3000",//process.env.NEXT_PUBLIC_URL!,
+    trustedOrigins: ["http://localhost:3000", "http://*.localhost:3000"],
+    plugins: [
+      genericOAuthClient()
+    ]
 })
 
 export const { signIn, signUp, useSession } = authClient
+
+
+

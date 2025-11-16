@@ -101,3 +101,11 @@ export const oauthConsent = pgTable("oauth_consent", {
   updatedAt: timestamp("updated_at"),
   consentGiven: boolean("consent_given"),
 });
+
+export const oidcProviders = pgTable("oidc_providers", {
+  orgId: text("org_id").primaryKey(),
+  issuer: text("issuer").notNull(),
+  clientId: text("client_id").notNull(),
+  clientSecret: text("client_secret").notNull(),
+  discoveryUrl: text("discovery_url").notNull(),
+});
